@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 歌曲列表项布局
+     使用 ConstraintLayout 实现灵活的视图定位
+     布局结构：
+     ├── 歌曲标题（顶部，单行省略）
+     ├── 艺术家名称（标题下方，左侧，单行省略）
+     └── 歌曲时长（标题下方，右侧对齐）
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/surface_dark"
+    android:padding="12dp"
+    android:layout_marginBottom="4dp">
+
+    <!-- 歌曲标题
+         layout_width="0dp" 配合约束实现填充宽度
+         maxLines="1" + ellipsize="end" 单行显示，超长标题省略号 -->
+    <TextView
+        android:id="@+id/textSongTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 艺术家名称
+         约束到标题下方，右侧约束到时长的左边，为时长留出空间 -->
+    <TextView
+        android:id="@+id/textSongArtist"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/gray_light"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/textSongDuration"
+        app:layout_constraintTop_toBottomOf="@id/textSongTitle" />
+
+    <!-- 歌曲时长
+         右侧对齐，宽度自适应内容
+         与艺术家同行显示，位于右侧 -->
+    <TextView
+        android:id="@+id/textSongDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/gray_light"
+        android:textSize="12sp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textSongTitle" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

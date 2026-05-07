@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BaseMusic</string>
+    <string name="no_music_found">未找到音乐文件</string>
+    <string name="permission_denied">权限被拒绝，无法扫描音乐</string>
+    <string name="now_playing">正在播放</string>
+    <string name="channel_name">音乐播放</string>
+    <string name="channel_description">音乐播放通知</string>
+    <string name="last_song">上一首</string>
+    <string name="_0_00">0:00</string>
+    <string name="play_pause">播放/暂停</string>
+    <string name="next_song">下一首</string>
+</resources>

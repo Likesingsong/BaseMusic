@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主界面布局
+     整体结构：垂直 LinearLayout
+     ├── 标题栏（应用名称）
+     ├── 歌曲列表区域（FrameLayout 包裹 RecyclerView 和空状态文本）
+     └── 播放器控制面板（默认隐藏，播放时显示）
+         ├── 歌曲标题和艺术家
+         ├── SeekBar 进度条
+         ├── 时间显示（当前时间 / 总时长）
+         └── 控制按钮（上一首、播放/暂停、下一首）
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <!-- 应用标题栏 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center"
+        android:text="@string/app_name"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:background="@color/surface_dark"
+        android:elevation="4dp" />
+
+    <!-- 歌曲列表区域：使用 FrameLayout 实现列表和空状态的叠加显示 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 歌曲列表 RecyclerView
+             layout_height 使用 match_parent 填充剩余空间
+             clipToPadding="false" 允许内容绘制在 padding 区域，改善视觉效果 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewSongs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="8dp" />
+
+        <!-- 空状态提示文本：无音乐文件时显示
+             visibility="gone" 默认隐藏，代码中根据扫描结果切换 -->
+        <TextView
+            android:id="@+id/textEmptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/no_music_found"
+            android:textColor="@color/gray_light"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- 播放器控制面板
+         visibility="gone" 默认隐藏，点击歌曲播放时显示
+         elevation="8dp" 提供 Material Design 的阴影层次感 -->
+    <LinearLayout
+        android:id="@+id/layoutPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/surface_dark"
+        android:elevation="8dp"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <!-- 当前播放歌曲标题
+             maxLines="1" + ellipsize="end" 单行显示，超出部分省略号 -->
+        <TextView
+            android:id="@+id/textNowPlayingTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:gravity="center" />
+
+        <!-- 当前播放歌曲艺术家 -->
+        <TextView
+            android:id="@+id/textNowPlayingArtist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/gray_light"
+            android:textSize="13sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:layout_marginTop="4dp" />
+
+        <!-- 播放进度条 SeekBar
+             progressTint 和 thumbTint 设置进度条和滑块的颜色 -->
+        <SeekBar
+            android:id="@+id/seekBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:progressTint="@color/accent"
+            android:thumbTint="@color/accent" />
+
+        <!-- 时间显示行：当前时间（左对齐）+ 总时长（右对齐） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="2dp">
+
+            <!-- 当前播放时间
+                 layout_weight="1" 占据剩余空间，实现左对齐效果 -->
+            <TextView
+                android:id="@+id/textCurrentTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/gray_light"
+                android:textSize="11sp"
+                android:text="@string/_0_00" />
+
+            <!-- 歌曲总时长 -->
+            <TextView
+                android:id="@+id/textTotalTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/gray_light"
+                android:textSize="11sp"
+                android:text="@string/_0_00" />
+
+        </LinearLayout>
+
+        <!-- 播放控制按钮行：上一首、播放/暂停、下一首 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="4dp">
+
+            <!-- 上一首按钮
+                 background 使用系统自带的水波纹效果
+                 contentDescription 用于无障碍访问（TalkBack） -->
+            <ImageButton
+                android:id="@+id/btnPrevious"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_media_previous"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/last_song"
+                android:layout_marginEnd="24dp" />
+
+            <!-- 播放/暂停按钮（最大，视觉焦点）
+                 scaleType="fitCenter" 图标居中缩放 -->
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@android:drawable/ic_media_play"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/play_pause"
+                android:scaleType="fitCenter"
+                android:padding="8dp" />
+
+            <!-- 下一首按钮 -->
+            <ImageButton
+                android:id="@+id/btnNext"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_media_next"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/next_song"
+                android:layout_marginStart="24dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
